@@ -1,4 +1,4 @@
-import { platform } from 'os'
+import { platform } from 'node:os'
 import { hashId } from './utils'
 import { MachineIdError, UNSUPPORTED_PLATFORM } from './error'
 

@@ -1,4 +1,4 @@
-import { exec } from 'child_process'
+import { exec } from 'node:child_process'
 
 import hasher from 'crypto-js/sha256'
 import { enc } from 'crypto-js/core'

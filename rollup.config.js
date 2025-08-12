@@ -1,64 +1,39 @@
-import ts2 from 'rollup-plugin-typescript2'
-import { terser } from 'rollup-plugin-terser'
-import babel from '@rollup/plugin-babel'
-import cjs from '@rollup/plugin-commonjs'
-import node from '@rollup/plugin-node-resolve'
-import { defineConfig } from 'rollup'
-import path from 'path'
-import { builtinModules } from 'module'
+import typescript from "@rollup/plugin-typescript";
+import resolve from "@rollup/plugin-node-resolve";
+import commonjs from "@rollup/plugin-commonjs";
+import terser from "@rollup/plugin-terser";
+import babel from "@rollup/plugin-babel";
+import { builtinModules } from "module";
 
-export default defineConfig({
-  input: "src/index.ts",
-  plugins: [
-    ts2({
-      tsconfig: path.resolve(__dirname, "tsconfig.json"),
-      useTsconfigDeclarationDir: true
-    }),
-    node(),
-    cjs(),
-    babel({
-      babelHelpers: 'runtime',
-      exclude: ["node_modules/**"],
-      extensions: ['.js', '.jsx', '.ts', '.tsx', '.es', '.mjs'],
-      presets: [
-        [
-          "@babel/env", 
-          {
-          modules: false
-          }
-        ],
-      ],
-      plugins: [
-        "@babel/plugin-external-helpers",
-        [
-          "@babel/plugin-transform-runtime",
-          {
-            "corejs": { version: 3, proposals: true },
-            "useESModules": true
-          }
-        ]
-      ]
-    }),
-    terser({
-      mangle: true
-    })
-  ],
-  external: [
-    "native-reg",
-    ...builtinModules
-  ],
-  output: [
-    {
-      dir: "dist/cjs",
-      // file: "dist/index.cjs.js",
-      format: "cjs",
-      sourcemap: true
-    },
-    {
-      dir: "dist/esm",
-      // file: "dist/index.esm.js",
-      format: "esm",
-      sourcemap: true
-    }
-  ]
-})
+export default [
+  {
+    input: "./src/index.ts",
+    output: [
+      {
+        file: "./dist/index.cjs",
+        format: "cjs",
+        inlineDynamicImports: true
+      },
+      {
+        file: "./dist/index.mjs",
+        format: "esm",
+        inlineDynamicImports: true
+      }
+    ],
+    external: [
+      "native-reg",
+      ...builtinModules
+    ],
+    plugins: [
+      typescript(),
+      resolve(),
+      commonjs(),
+      babel({
+        babelHelpers: "bundled",
+        exclude: /node_modules/,
+        extensions: ["ts"]
+      }),
+      terser()
+    ]
+  }
+];
