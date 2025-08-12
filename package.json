@@ -20,16 +20,17 @@
     "electron id",
     "nw.js id"
   ],
-  "types": "types/index.d.ts",
+  "types": "./types/index.d.ts",
   "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "esnext": "./dist/esm/index.js",
   "exports": {
     ".": {
-      "node": {
-        "require": "./dist/cjs/index.js",
-        "module": "./dist/esm/index.js",
-        "import": "./dist/esm/index.js"
-      }
-    }
+      "require": "./dist/cjs/index.js",
+      "import": "./dist/esm/index.js",
+      "types": "./types/index.d.ts"
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "rollup -c rollup.config.js",
